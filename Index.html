@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explore Uttarakhand</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background:#f4f4f4;
+scroll-behavior:smooth;
+}
+
+header{
+background:#0a3d62;
+color:white;
+padding:15px;
+text-align:center;
+}
+
+nav{
+background:#1e3799;
+padding:10px;
+text-align:center;
+}
+
+nav a{
+color:white;
+margin:0 15px;
+text-decoration:none;
+font-weight:bold;
+}
+
+section{
+padding:40px 20px;
+text-align:center;
+}
+
+h2{
+color:#0a3d62;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+margin-top:30px;
+}
+
+.card{
+background:white;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+overflow:hidden;
+transition:0.3s;
+}
+
+.card:hover{
+transform:scale(1.05);
+}
+
+.card img{
+width:100%;
+height:200px;
+object-fit:cover;
+}
+
+.card-content{
+padding:15px;
+}
+
+.card h3{
+margin:0;
+color:#0a3d62;
+}
+
+.card p{
+font-size:14px;
+color:#555;
+margin-top:8px;
+}
+
+/* Buttons */
+.whatsapp{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#25D366;
+color:white;
+padding:15px;
+border-radius:50%;
+font-size:20px;
+text-decoration:none;
+box-shadow:0 5px 10px rgba(0,0,0,0.3);
+}
+
+.call{
+position:fixed;
+bottom:80px;
+right:20px;
+background:#e84118;
+color:white;
+padding:15px;
+border-radius:50%;
+font-size:20px;
+text-decoration:none;
+box-shadow:0 5px 10px rgba(0,0,0,0.3);
+}
+
+footer{
+background:#0a3d62;
+color:white;
+padding:20px;
+margin-top:40px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Explore Beautiful Uttarakhand</h1>
+<p>Your Travel Partner</p>
+</header>
+
+<nav>
+<a href="#destinations">Destinations</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<section id="destinations">
+<h2>40 Beautiful Destinations of Uttarakhand</h2>
+<div class="grid">
+
+<script>
+const places = [
+{
+name:"Kedarnath",
+desc:"Sacred Shiva temple in Himalayas. Best time: May–Oct."
+},
+{
+name:"Badrinath",
+desc:"Famous Char Dham temple of Lord Vishnu. Best time: May–Oct."
+},
+{
+name:"Gangotri",
+desc:"Origin of River Ganga pilgrimage site. Best time: May–Oct."
+},
+{
+name:"Yamunotri",
+desc:"Source of River Yamuna and holy temple. Best time: May–Oct."
+},
+{
+name:"Haridwar",
+desc:"Holy city famous for Ganga Aarti. Best time: Oct–March."
+},
+{
+name:"Rishikesh",
+desc:"Yoga capital & river rafting hub. Best time: Sept–April."
+},
+{
+name:"Nainital",
+desc:"Beautiful lake city surrounded by hills. Best time: All year."
+},
+{
+name:"Mussoorie",
+desc:"Queen of Hills with scenic views. Best time: March–June."
+},
+{
+name:"Auli",
+desc:"India’s famous skiing destination. Best time: Dec–Feb."
+},
+{
+name:"Jim Corbett",
+desc:"Famous national park for tiger safari. Best time: Nov–June."
+},
+{
+name:"Chopta",
+desc:"Mini Switzerland of India. Best time: March–May."
+},
+{
+name:"Tungnath",
+desc:"Highest Shiva temple in the world. Best time: May–Oct."
+},
+{
+name:"Deoria Tal",
+desc:"Lake with Himalayan reflection views. Best time: March–June."
+},
+{
+name:"Munsiyari",
+desc:"Gateway to Panchachuli peaks. Best time: April–June."
+},
+{
+name:"Kanatal",
+desc:"Peaceful hill station near Mussoorie. Best time: All year."
+},
+{
+name:"Chakrata",
+desc:"Quiet hill town with waterfalls. Best time: March–June."
+},
+{
+name:"Dhanaulti",
+desc:"Eco park and peaceful retreat. Best time: All year."
+},
+{
+name:"Ranikhet",
+desc:"Army town with scenic beauty. Best time: March–June."
+},
+{
+name:"Almora",
+desc:"Cultural hill town of Kumaon. Best time: All year."
+},
+{
+name:"Kausani",
+desc:"Panoramic Himalayan sunset views. Best time: March–May."
+},
+{
+name:"Valley of Flowers",
+desc:"UNESCO flower valley in monsoon. Best time: July–Sept."
+},
+{
+name:"Hemkund Sahib",
+desc:"Sacred Sikh pilgrimage lake. Best time: June–Sept."
+},
+{
+name:"Pithoragarh",
+desc:"Little Kashmir of Uttarakhand. Best time: March–June."
+},
+{
+name:"Binsar",
+desc:"Wildlife sanctuary & mountain views. Best time: Oct–March."
+},
+{
+name:"Lansdowne",
+desc:"Peaceful cantonment hill station. Best time: All year."
+},
+{
+name:"Tehri Lake",
+desc:"Famous for water sports & dam. Best time: Oct–June."
+},
+{
+name:"Bhimtal",
+desc:"Lake town near Nainital. Best time: All year."
+},
+{
+name:"Sattal",
+desc:"Group of seven freshwater lakes. Best time: All year."
+},
+{
+name:"Khirsu",
+desc:"Hidden gem with snow views. Best time: March–June."
+},
+{
+name:"Panch Kedar",
+desc:"Five sacred Shiva temples trek. Best time: May–Oct."
+},
+{
+name:"Gaumukh",
+desc:"Source glacier of River Ganga. Best time: May–Oct."
+},
+{
+name:"Kedarkantha",
+desc:"Popular winter trekking peak. Best time: Dec–April."
+},
+{
+name:"Roopkund",
+desc:"Mystery skeleton lake trek. Best time: May–June."
+},
+{
+name:"Harsil",
+desc:"Beautiful apple valley near Gangotri. Best time: April–June."
+},
+{
+name:"Uttarkashi",
+desc:"Spiritual & trekking hub town. Best time: All year."
+},
+{
+name:"Rudraprayag",
+desc:"Confluence of Alaknanda & Mandakini rivers. Best time: All year."
+},
+{
+name:"Devprayag",
+desc:"Origin point of River Ganga. Best time: Oct–April."
+},
+{
+name:"Adi Badri",
+desc:"Ancient temple complex of Vishnu. Best time: All year."
+},
+{
+name:"Kotdwar",
+desc:"Gateway to Garhwal region. Best time: Oct–March."
+},
+{
+name:"Lohaghat",
+desc:"Peaceful hill town in Champawat. Best time: March–June."
+}
+];
+
+places.forEach(place=>{
+document.write(`
+<div class="card">
+<img src="https://source.unsplash.com/600x400/?${place.name},uttarakhand">
+<div class="card-content">
+<h3>${place.name}</h3>
+<p>${place.desc}</p>
+</div>
+</div>
+`);
+});
+</script>
+
+</div>
+</section>
+
+<section id="contact">
+<h2>Contact Us</h2>
+<p>Call or WhatsApp us for bookings</p>
+<p><b>📞 +91 8679490106</b></p>
+</section>
+
+<a href="tel:+918679490106" class="call">📞</a>
+<a href="https://wa.me/918679490106" class="whatsapp">💬</a>
+
+<footer>
+<p>© 2025 Explore Uttarakhand | Designed by Pradeep</p>
+</footer>
+
+</body>
+</html>
